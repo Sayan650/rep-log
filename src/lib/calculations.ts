@@ -1,0 +1,10 @@
+import type { CardioActivity, WorkoutSession } from './types';
+export const calculateWorkoutDuration = (session: WorkoutSession, end = new Date()) => Math.max(0, Math.round((end.getTime() - new Date(session.startedAt).getTime()) / 1000));
+export const calculateCompletedSets = (session: WorkoutSession) => session.exercises.flatMap((e) => e.sets).filter((s) => s.isCompleted).length;
+export const calculateWorkingSets = (session: WorkoutSession) => session.exercises.flatMap((e) => e.sets).filter((s) => s.isCompleted && s.setType !== 'warmup').length;
+export const calculateWorkoutVolume = (session: WorkoutSession) => session.exercises.reduce((total, exercise) => total + exercise.sets.reduce((sum, set) => sum + (set.isCompleted && set.reps && set.weight && exercise.weightMode !== 'bodyweight' ? set.reps * set.weight * (exercise.weightMode === 'per_dumbbell' ? 2 : 1) : 0), 0), 0);
+export const calculateCardioSpeed = (distanceKm: number | null, durationSeconds: number | null) => distanceKm && durationSeconds && distanceKm > 0 && durationSeconds > 0 ? +(distanceKm / (durationSeconds / 3600)).toFixed(2) : null;
+export const calculateCardioPace = (distanceKm: number | null, durationSeconds: number | null) => distanceKm && durationSeconds && distanceKm > 0 && durationSeconds > 0 ? Math.round(durationSeconds / distanceKm) : null;
+export const calculateWorkoutProgress = (session: WorkoutSession) => { const all = session.exercises.flatMap((e) => e.sets); return all.length ? Math.round((all.filter((s) => s.isCompleted).length / all.length) * 100) : 0; };
+export const formatDuration = (seconds: number) => `${Math.floor(seconds / 60)}:${String(seconds % 60).padStart(2, '0')}`;
+export const cardioWithCalculations = (activity: CardioActivity): CardioActivity => ({ ...activity, averageSpeedKph: calculateCardioSpeed(activity.distanceKm, activity.durationSeconds), averagePaceSeconds: calculateCardioPace(activity.distanceKm, activity.durationSeconds) });

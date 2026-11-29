@@ -1,0 +1,2 @@
+import { PageHeader } from '@/components/layout/page-header';
+export default function ReportsPage() { return <div className="page-wrap"><PageHeader eyebrow="PERFORMANCE" title="Reports" subtitle="Understand how your training is progressing."/><section className="card placeholder-card"><div><p>Your progress, visualized.</p><span style={{fontSize:12}}>Weekly, monthly and custom-range analytics are planned for Phase 4.</span></div></section></div>; }

@@ -1,0 +1,2 @@
+import { PageHeader } from '@/components/layout/page-header';
+export default function ProfilePage() { return <div className="page-wrap"><PageHeader eyebrow="PREFERENCES" title="Profile" subtitle="Your training preferences and account settings."/><section className="card"><div className="eyebrow">PREFERENCES</div><p style={{fontSize:13,color:'var(--muted)'}}>Profile, units, exercise library and data export will be configured here.</p></section></div>; }
