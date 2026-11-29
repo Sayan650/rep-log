@@ -29,6 +29,9 @@ export interface WorkoutExercise {
   position: number;
   weightMode: WeightMode;
   restSeconds: number;
+  plannedTarget?: TemplateTarget;
+  alternativeExerciseIds?: string[];
+  circuit?: CircuitAssignment;
   sets: WorkoutSet[];
   notes?: string;
 }
@@ -46,8 +49,11 @@ export interface CardioActivity {
   notes?: string;
 }
 
-export interface WorkoutTemplateExercise { id: string; exerciseId: string; targetSets: number; minReps: number | null; maxReps: number | null; targetWeight: number | null; setType: SetType; restSeconds: number; weightMode: WeightMode; position: number; }
-export interface WorkoutTemplate { id: string; name: string; description?: string; archived: boolean; exercises: WorkoutTemplateExercise[]; createdAt: string; }
+export type TemplateTarget = { kind: 'rep_range'; min: number; max: number; perSide?: boolean } | { kind: 'fixed_reps'; reps: number; perSide?: boolean } | { kind: 'duration'; seconds: number } | { kind: 'failure' };
+export interface CircuitAssignment { groupId: string; rounds: number; restBetweenRoundsSeconds: number; orderInCircuit: number; }
+export interface WorkoutTemplateExercise { id: string; exerciseId: string; alternativeExerciseIds?: string[]; targetSets: number; target: TemplateTarget; targetWeight: number | null; setType: SetType; restSeconds: number; weightMode: WeightMode; position: number; notes?: string; circuit?: CircuitAssignment; }
+export interface WorkoutTemplateDay { id: string; dayOfWeek: number; label: string; workoutName?: string; category: 'push' | 'pull' | 'legs' | 'upper' | 'conditioning' | 'rest'; notes?: string; exercises: WorkoutTemplateExercise[]; }
+export interface WorkoutTemplate { id: string; name: string; description?: string; archived: boolean; exercises: WorkoutTemplateExercise[]; days?: WorkoutTemplateDay[]; createdAt: string; }
 export interface RestTimerState { id: 'rest'; exerciseId: string | null; durationSeconds: number; startedAt: string | null; remainingSeconds: number; isRunning: boolean; }
 
 export interface WorkoutSession {
